@@ -84,6 +84,7 @@ public class BankConsole {
         } catch (InputMismatchException e) {
             System.out.println("  ⚠ Input non valido! Inserisci un numero intero.");
             // BUG #2: manca scanner.nextLine() per consumare il token non valido
+            scanner.nextLine();
             return -1;
         }
     }
