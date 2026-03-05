@@ -51,7 +51,7 @@ public class BankConsole {
 
     private void printMenu() {
         System.out.println("""
-
+                
                 ╔══════════════════════════════════════╗
                 ║         LIPARIBANK  CONSOLE          ║
                 ╠══════════════════════════════════════╣
@@ -71,12 +71,12 @@ public class BankConsole {
 
     /**
      * Legge un intero da console.
-     *
+     * <p>
      * ⚠ BUG #2: quando l'utente digita testo non numerico, nextInt() lancia
-     *   InputMismatchException. Il catch gestisce l'eccezione e ritorna -1,
-     *   MA non consuma il token non valido dal buffer (manca scanner.nextLine()).
-     *   Al giro successivo del while, nextInt() ritrova lo stesso token
-     *   e rilancia l'eccezione → loop infinito di messaggi di errore.
+     * InputMismatchException. Il catch gestisce l'eccezione e ritorna -1,
+     * MA non consuma il token non valido dal buffer (manca scanner.nextLine()).
+     * Al giro successivo del while, nextInt() ritrova lo stesso token
+     * e rilancia l'eccezione → loop infinito di messaggi di errore.
      */
     private int readInt() {
         try {
@@ -177,12 +177,12 @@ public class BankConsole {
 
     /**
      * Classifica e stampa informazioni dettagliate su ogni conto.
-     *
+     * <p>
      * ⚠ BUG #3: getAccountTypeInfo() riceve un Object e controlla instanceof
-     *   nell'ordine sbagliato: prima Account (superclasse) poi SavingsAccount
-     *   e CheckingAccount (sottoclassi). Siccome ogni SavingsAccount o
-     *   CheckingAccount È anche un Account, il primo ramo cattura sempre tutto
-     *   e i rami specifici non vengono mai raggiunti.
+     * nell'ordine sbagliato: prima Account (superclasse) poi SavingsAccount
+     * e CheckingAccount (sottoclassi). Siccome ogni SavingsAccount o
+     * CheckingAccount È anche un Account, il primo ramo cattura sempre tutto
+     * e i rami specifici non vengono mai raggiunti.
      */
     private void processAccounts() {
         System.out.println("\n─── PROCESSING CONTI ────────────────────────────────────");
@@ -194,19 +194,14 @@ public class BankConsole {
 
     /**
      * ⚠ BUG #3 — instanceof nell'ordine SBAGLIATO.
-     *
+     * <p>
      * Il parametro è Object affinché il compilatore non rilevi staticamente
      * l'irraggiungibilità dei rami. A runtime, qualsiasi Account (incluse le
      * sottoclassi) entra sempre nel primo ramo; i rami SavingsAccount e
      * CheckingAccount non vengono mai eseguiti.
      */
     private String getAccountTypeInfo(Object accountObj) {
-        if (accountObj instanceof Account a) {
-            // BUG #3: questo ramo cattura TUTTI gli Account, incluse le sottoclassi
-            return String.format("Tipo: [GENERICO]   IBAN: %s — saldo: %.2f€",
-                    a.getIban(), a.getBalance());
-
-        } else if (accountObj instanceof SavingsAccount sa) {
+        if (accountObj instanceof SavingsAccount sa) {
             // Questo ramo non viene mai raggiunto!
             return String.format("Tipo: [RISPARMIO]  IBAN: %s — tasso: %.2f%% — saldo: %.2f€",
                     sa.getIban(), sa.getInterestRate(), sa.getBalance());
@@ -215,6 +210,11 @@ public class BankConsole {
             // Questo ramo non viene mai raggiunto!
             return String.format("Tipo: [CORRENTE]   IBAN: %s — scoperto: %.2f€ — saldo: %.2f€",
                     ca.getIban(), ca.getOverdraftLimit(), ca.getBalance());
+        } else if (accountObj instanceof Account a) {
+            // BUG #3: questo ramo cattura TUTTI gli Account, incluse le sottoclassi
+            return String.format("Tipo: [GENERICO]   IBAN: %s — saldo: %.2f€",
+                    a.getIban(), a.getBalance());
+
         }
         return "Tipo: [SCONOSCIUTO]";
     }
