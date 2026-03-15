@@ -76,4 +76,9 @@ public sealed class Account permits CheckingAccount, SavingsAccount {
         return String.format("IBAN: %-30s | Saldo: %10.2f€ | Titolare: %s",
                 iban, balance, owner);
     }
+
+    public String getAccountTypeInfo() {
+        return String.format("Tipo: [GENERICO]   IBAN: %s — saldo: %.2f€",
+                this.iban, this.balance);
+    }
 }

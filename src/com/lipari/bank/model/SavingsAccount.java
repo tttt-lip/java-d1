@@ -39,4 +39,10 @@ public final class SavingsAccount extends Account {
         return super.toString()
                 + String.format(" | Conto Risparmio | Tasso: %.2f%%", interestRate);
     }
+
+    @Override
+    public String getAccountTypeInfo() {
+        return String.format("Tipo: [RISPARMIO]  IBAN: %s — tasso: %.2f%% — saldo: %.2f€",
+                this.getIban(), this.getInterestRate(), this.getBalance());
+    }
 }

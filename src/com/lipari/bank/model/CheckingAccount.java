@@ -24,6 +24,12 @@ public final class CheckingAccount extends Account {
     }
 
     @Override
+    public String getAccountTypeInfo() {
+        return String.format("Tipo: [CORRENTE]   IBAN: %s — scoperto: %.2f€ — saldo: %.2f€",
+                this.getIban(), this.getOverdraftLimit(), this.getBalance());
+    }
+
+    @Override
     public String toString() {
         return super.toString()
                 + String.format(" | Conto Corrente | Scoperto max: %.2f€", overdraftLimit);
